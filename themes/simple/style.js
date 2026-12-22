@@ -135,7 +135,37 @@ const Style = () => {
   }
 
       ${themeConsoleStyle('simple', CONFIG)}
-  `}</style>
+  
+      /* ===== Liquid Glass (Apple-style, pure CSS) ===== */
+      #theme-simple header, #theme-simple nav {
+        background: rgba(255,255,255,.55) !important;
+        backdrop-filter: blur(18px) saturate(180%);
+        -webkit-backdrop-filter: blur(18px) saturate(180%);
+        border-bottom: 1px solid rgba(255,255,255,.6);
+        box-shadow: inset 0 1px 0 rgba(255,255,255,.7), 0 8px 32px rgba(31,38,135,.08);
+      }
+      .dark #theme-simple header, .dark #theme-simple nav {
+        background: rgba(20,20,30,.45) !important;
+        border-bottom-color: rgba(255,255,255,.12);
+        box-shadow: inset 0 1px 0 rgba(255,255,255,.15), 0 8px 32px rgba(0,0,0,.35);
+      }
+      #theme-simple .blog-item-title { transition: opacity .2s; }
+      #theme-simple button, #theme-simple input[type="text"], #theme-simple input[type="search"] {
+        background: rgba(255,255,255,.5);
+        backdrop-filter: blur(12px) saturate(160%);
+        -webkit-backdrop-filter: blur(12px) saturate(160%);
+        border: 1px solid rgba(255,255,255,.65);
+        border-radius: 999px;
+        box-shadow: inset 0 1px 0 rgba(255,255,255,.8), 0 4px 16px rgba(31,38,135,.10);
+        transition: transform .18s ease, box-shadow .18s ease;
+      }
+      #theme-simple button:hover { transform: translateY(-1px); box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 8px 24px rgba(31,38,135,.16); }
+      #theme-simple button:active { transform: scale(.97); }
+      .dark #theme-simple button, .dark #theme-simple input[type="text"] {
+        background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.18);
+        box-shadow: inset 0 1px 0 rgba(255,255,255,.2), 0 4px 16px rgba(0,0,0,.3);
+      }
+`}</style>
 }
 
 export { Style }
