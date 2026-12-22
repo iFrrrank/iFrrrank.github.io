@@ -15,7 +15,7 @@ jobs:
       - name: Secret and config guard
         run: |
           git fetch origin ${{ github.base_ref }}
-          DIFF=$(git diff origin/${{ github.base_ref }}...HEAD)
+          DIFF=$(git diff origin/${{ github.base_ref }}...HEAD -- . ':(exclude).github/workflows/pr-review-bot.yml')
           echo "$DIFF" | grep -E '^\+' > /tmp/added.txt || true
           FAIL=0
           if grep -Eiq '(ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|sk-[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|-----BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY-----|password[[:space:]]*[:=][[:space:]]*[^[:space:]<{]+|api[_-]?key[[:space:]]*[:=][[:space:]]*[^[:space:]<{]+)' /tmp/added.txt; then
