@@ -57,6 +57,83 @@ const Style = () => {
 
 
 
+  /* ===== Frank 视觉增强（2026-12-22，React Bits / Aceternity 风格，纯 CSS 无新依赖） ===== */
+
+  /* 动态渐变标题文字 */
+  #theme-simple header .text-2xl {
+    background: linear-gradient(90deg, #2563eb, #7c3aed, #db2777, #2563eb);
+    background-size: 300% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: frank-gradient-flow 8s ease infinite;
+  }
+  @keyframes frank-gradient-flow {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
+  /* 头像流光边框 */
+  #theme-simple header img.rounded-full {
+    box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.35), 0 8px 32px rgba(37, 99, 235, 0.35);
+    transition: box-shadow 0.4s ease, transform 0.4s ease;
+  }
+  #theme-simple header img.rounded-full:hover {
+    box-shadow: 0 0 0 4px rgba(219, 39, 119, 0.45), 0 12px 40px rgba(124, 58, 237, 0.45);
+  }
+
+  /* 文章标题渐变下划线 + hover 位移 */
+  #theme-simple .blog-item-title {
+    background-image: linear-gradient(90deg, #2563eb, #db2777);
+    background-repeat: no-repeat;
+    background-position: bottom left;
+    background-size: 0 3px;
+    transition: background-size 0.35s ease, color 0.35s ease;
+  }
+  #theme-simple .blog-item-title:hover {
+    background-size: 100% 3px;
+    color: #7c3aed;
+  }
+  .dark #theme-simple .blog-item-title:hover { color: #c4b5fd; }
+
+  /* 正文链接流光下划线 */
+  #theme-simple #article-wrapper a {
+    background-image: linear-gradient(90deg, #2563eb, #7c3aed);
+    background-repeat: no-repeat;
+    background-position: bottom left;
+    background-size: 100% 1px;
+    transition: background-size 0.3s ease;
+  }
+  #theme-simple #article-wrapper a:hover { background-size: 100% 3px; }
+
+  /* 代码块圆角 + 微光边框 */
+  #theme-simple pre {
+    border-radius: 12px !important;
+    border: 1px solid rgba(124, 58, 237, 0.25);
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+  }
+
+  /* 选中文字配色 */
+  #theme-simple ::selection { background: rgba(124, 58, 237, 0.85); color: #fff; }
+
+  /* 渐变滚动条 */
+  #theme-simple ::-webkit-scrollbar { width: 10px; height: 10px; }
+  #theme-simple ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #2563eb, #7c3aed, #db2777);
+    border-radius: 8px;
+  }
+  #theme-simple ::-webkit-scrollbar-track { background: transparent; }
+
+  /* 页面柔和入场 */
+  #theme-simple #container-wrapper { animation: frank-fade-up 0.7s ease both; }
+  @keyframes frank-fade-up {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #theme-simple header .text-2xl, #theme-simple #container-wrapper { animation: none; }
+  }
+
       ${themeConsoleStyle('simple', CONFIG)}
   `}</style>
 }
