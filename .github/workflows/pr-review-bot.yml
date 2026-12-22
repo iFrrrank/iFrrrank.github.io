@@ -31,5 +31,5 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh pr review ${{ github.event.pull_request.number }} --approve --body "🤖 Review Bot: secret scan passed, NOTION_PAGE_ID untouched. Auto-approved."
+          gh pr review ${{ github.event.pull_request.number }} --approve --body "🤖 Review Bot: secret scan passed, NOTION_PAGE_ID untouched. Auto-approved." || echo "approve not permitted for Actions token, comment only"
           gh pr comment ${{ github.event.pull_request.number }} --body "🤖 Review Bot checks passed ✅ (plaintext-secret scan, config guard)"
