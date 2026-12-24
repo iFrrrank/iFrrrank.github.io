@@ -6,22 +6,22 @@
     xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
     <url>
     <loc>https://tangly1024.com</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>daily</changefreq>
     </url>
     <url>
     <loc>https://tangly1024.com/archive</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>daily</changefreq>
     </url>
     <url>
     <loc>https://tangly1024.com/category</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>daily</changefreq>
     </url>
     <url>
     <loc>https://tangly1024.com/tag</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>daily</changefreq>
     </url>
     <url>
@@ -232,6 +232,11 @@
     <url>
     <loc>https://tangly1024.com/article/win_func</loc>
     <lastmod>2026-09-17</lastmod>
+    <changefreq>daily</changefreq>
+    </url>
+    <url>
+    <loc>https://tangly1024.com/article/self-attention-qkv-rope-day2</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>daily</changefreq>
     </url>
     <url>
